@@ -5,3 +5,10 @@ project_id = "spotter"
 # B1 (deployed 2026-09-29): the platform rejects requests without a valid JWT.
 # The function additionally resolves the user with auth.getUser() and ignores body.user_id.
 verify_jwt = true
+
+[functions.training-mcp]
+# Agent/MCP read API (2026-12-13): callers authenticate with a personal API token
+# (`spk_...`) in the Authorization header, NOT a Supabase JWT, so the platform JWT gate
+# must be OFF. The token is validated in SQL by the `api_*` SECURITY DEFINER RPCs; the
+# function itself holds only the anon key.
+verify_jwt = false

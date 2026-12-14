@@ -11,3 +11,6 @@ keystore.properties
 captures/
 .cxx/
 /app/release/
+
+# macOS
+.DS_Store

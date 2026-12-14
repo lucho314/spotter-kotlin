@@ -45,4 +45,8 @@ abstract class DataSourceModule {
     @Binds
     @Singleton
     abstract fun bindAiImportDataSource(impl: SupabaseAiImportRemoteDataSource): AiImportRemoteDataSource
+
+    @Binds
+    @Singleton
+    abstract fun bindApiTokenDataSource(impl: SupabaseApiTokenRemoteDataSource): ApiTokenRemoteDataSource
 }
