@@ -516,4 +516,31 @@
     <string name="garmin_upload_already">Este entrenamiento ya está en Garmin Connect.</string>
     <string name="garmin_upload_already_cd">Ya está en Garmin Connect</string>
     <string name="garmin_upload_pending_cd">Subida a Garmin pendiente</string>
+
+    <!-- API tokens / agent (MCP) integration -->
+    <string name="api_tokens_section_title">Integraciones</string>
+    <string name="api_tokens_title">API para agentes</string>
+    <string name="api_tokens_manage">Gestionar</string>
+    <string name="api_tokens_description">Generá un token personal para que un agente o asistente de IA consulte tus entrenamientos mediante el servidor MCP. El token actúa en tu nombre: compartilo solo con herramientas de confianza.</string>
+    <string name="api_tokens_endpoint_title">Endpoint MCP</string>
+    <string name="api_tokens_copy_url">Copiar URL</string>
+    <string name="api_tokens_list_title">Tus tokens</string>
+    <string name="api_tokens_empty">Todavía no generaste ningún token.</string>
+    <string name="api_tokens_create">Nuevo token</string>
+    <string name="api_tokens_create_confirm">Generar</string>
+    <string name="api_tokens_name_label">Nombre (ej. \"Mi asistente\")</string>
+    <string name="api_tokens_name_required">Poné un nombre para identificar el token.</string>
+    <string name="api_tokens_created_title">Token generado</string>
+    <string name="api_tokens_created_warning">Copialo ahora: por seguridad no se vuelve a mostrar. Si lo perdés, generá uno nuevo.</string>
+    <string name="api_tokens_copy_token">Copiar token</string>
+    <string name="api_tokens_created_done">Listo</string>
+    <string name="api_tokens_copied">Copiado al portapapeles</string>
+    <string name="api_tokens_created_at">Creado el %1$s</string>
+    <string name="api_tokens_last_used_at">Último uso: %1$s</string>
+    <string name="api_tokens_never_used">Sin uso todavía</string>
+    <string name="api_tokens_revoked_label">Revocado</string>
+    <string name="api_tokens_revoke_confirm">Revocar</string>
+    <string name="api_tokens_revoke_title">Revocar token</string>
+    <string name="api_tokens_revoke_message">¿Revocar \"%1$s\"? Cualquier agente que lo use dejará de tener acceso. No se puede deshacer.</string>
+    <string name="api_tokens_revoked">Token revocado</string>
 </resources>

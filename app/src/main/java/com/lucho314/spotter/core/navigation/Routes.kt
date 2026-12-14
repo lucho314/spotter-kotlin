@@ -37,3 +37,6 @@ import kotlinx.serialization.Serializable
 
 // Garmin.
 @Serializable data object GarminConnectRoute
+
+// Agent/MCP integration: personal API tokens.
+@Serializable data object ApiTokensRoute

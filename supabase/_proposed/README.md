@@ -27,3 +27,13 @@ permiso EXECUTE de `anon`, `authenticated` y `public` sobre las funciones de tri
 `handle_new_user()` y `update_personal_record()`, que hoy quedan expuestas como `/rest/v1/rpc`
 (advisors 0028/0029). Los triggers siguen funcionando porque Postgres solo exige EXECUTE al crear
 el trigger. Su rollback es `rollback/20261022_revoke_trigger_function_execute_rollback.sql`.
+
+`migrations/20261213120000_api_tokens.sql` **no está aplicado**. Agrega la integración con agentes
+(MCP): la tabla `api_tokens` (solo guarda el hash SHA-256 del token), las RPC de gestión
+`create_api_token`/`list_api_tokens`/`revoke_api_token` (las llama la app con el JWT del usuario) y
+las RPC de lectura `api_*` (`SECURITY DEFINER`, reciben el token en claro, lo resuelven con
+`_api_touch` y acotan las filas al `user_id` dueño). La Edge Function `training-mcp` las consume con
+la anon key —nunca con service_role— y expone el MCP sobre HTTP. Desplegar la función con
+`verify_jwt=false` (ver `config.toml`) porque la autenticación es el token propio, no un JWT de
+Supabase. Su rollback es `rollback/20261213_api_tokens_rollback.sql`. Un token de prueba se genera
+desde el SQL Editor con `select public.create_api_token('mi agente');` autenticado como el usuario.

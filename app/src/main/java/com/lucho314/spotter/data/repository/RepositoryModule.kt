@@ -4,6 +4,7 @@ import com.lucho314.spotter.data.export.WorkoutExportRepositoryImpl
 import com.lucho314.spotter.data.image.ImageRepositoryImpl
 import com.lucho314.spotter.domain.repository.ActiveWorkoutRepository
 import com.lucho314.spotter.domain.repository.AiImportRepository
+import com.lucho314.spotter.domain.repository.ApiTokenRepository
 import com.lucho314.spotter.domain.repository.AuthRepository
 import com.lucho314.spotter.domain.repository.ExerciseRepository
 import com.lucho314.spotter.domain.repository.ImageRepository
@@ -86,4 +87,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindWorkoutExportRepository(impl: WorkoutExportRepositoryImpl): WorkoutExportRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindApiTokenRepository(impl: ApiTokenRepositoryImpl): ApiTokenRepository
 }

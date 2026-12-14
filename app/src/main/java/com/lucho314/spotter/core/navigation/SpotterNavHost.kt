@@ -15,6 +15,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.lucho314.spotter.R
+import com.lucho314.spotter.feature.apitokens.ApiTokensScreen
 import com.lucho314.spotter.feature.auth.OnboardingScreen
 import com.lucho314.spotter.feature.dashboard.DashboardScreen
 import com.lucho314.spotter.feature.exercise.ExerciseDetailScreen
@@ -243,7 +244,13 @@ fun SpotterNavHost(
         }
         composable<ProgressRoute> { ProgressScreen() }
         composable<ProfileRoute> {
-            ProfileScreen(onConnectGarminClick = dropUnlessResumed { navController.navigate(GarminConnectRoute) })
+            ProfileScreen(
+                onConnectGarminClick = dropUnlessResumed { navController.navigate(GarminConnectRoute) },
+                onApiTokensClick = dropUnlessResumed { navController.navigate(ApiTokensRoute) },
+            )
+        }
+        composable<ApiTokensRoute> {
+            ApiTokensScreen(onBack = dropUnlessResumed { navController.popBackStack() })
         }
         composable<GarminConnectRoute> {
             GarminConnectScreen(

@@ -72,7 +72,11 @@ import com.lucho314.spotter.feature.garmin.settings.GarminSettingsSection
 import kotlinx.coroutines.launch
 
 @Composable
-fun ProfileScreen(onConnectGarminClick: () -> Unit, viewModel: ProfileViewModel = hiltViewModel()) {
+fun ProfileScreen(
+    onConnectGarminClick: () -> Unit,
+    onApiTokensClick: () -> Unit,
+    viewModel: ProfileViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
@@ -107,6 +111,7 @@ fun ProfileScreen(onConnectGarminClick: () -> Unit, viewModel: ProfileViewModel 
                 onSignOutDismiss = viewModel::onSignOutDismiss,
                 onSignOutConfirmed = viewModel::onSignOutConfirmed,
                 onConnectGarminClick = onConnectGarminClick,
+                onApiTokensClick = onApiTokensClick,
                 modifier = Modifier.padding(padding),
             )
         }
@@ -127,6 +132,7 @@ private fun ProfileContent(
     onSignOutDismiss: () -> Unit,
     onSignOutConfirmed: () -> Unit,
     onConnectGarminClick: () -> Unit,
+    onApiTokensClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val profile = uiState.profile
@@ -189,6 +195,17 @@ private fun ProfileContent(
         }
 
         item { GarminSettingsSection(onConnectClick = onConnectGarminClick) }
+
+        item { SectionHeader(title = stringResource(R.string.api_tokens_section_title)) }
+        item {
+            SpotterCard(modifier = Modifier.fillMaxWidth()) {
+                ProfileFieldRow(
+                    label = stringResource(R.string.api_tokens_title),
+                    value = stringResource(R.string.api_tokens_manage),
+                    onClick = onApiTokensClick,
+                )
+            }
+        }
 
         item {
             SpotterButton(
