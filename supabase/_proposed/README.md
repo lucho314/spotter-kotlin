@@ -40,8 +40,20 @@ Function consume esas RPC con la anon key —nunca con service_role— y expone 
 `Authorization: Bearer <token>`). Los archivos permanecen en `_proposed/`; representan la versión
 aplicada y no deben desplegarse de nuevo por su cuenta. Su rollback es
 `rollback/20261213_api_tokens_rollback.sql`. Un token de prueba se genera desde el SQL Editor con
-`select public.create_api_token('mi agente');` autenticado como el usuario, o desde la app en
-Perfil → Integraciones.
+la app en Perfil → Integraciones (usa el JWT del usuario), o desde el SQL Editor impersonando al
+usuario en una sola transacción (el SQL Editor corre sin `auth.uid()`, así que
+`select public.create_api_token('mi agente');` solo devuelve `not_authenticated`):
+
+```sql
+begin;
+select set_config('request.jwt.claims',
+  (select json_build_object('sub', id::text, 'role', 'authenticated')::text
+     from auth.users where email = '<tu-email>' limit 1), true);
+select public.create_api_token('mi agente');
+commit;
+```
+
+El JSON de respuesta trae el `token` en claro una sola vez; en la base solo queda el hash.
 
 Los advisors de seguridad marcan la tabla `api_tokens` con RLS sin policy y las funciones `api_*` /
 `create_api_token`/`list_api_tokens`/`revoke_api_token` como `SECURITY DEFINER` ejecutables por
