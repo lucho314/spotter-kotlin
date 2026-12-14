@@ -28,12 +28,23 @@ permiso EXECUTE de `anon`, `authenticated` y `public` sobre las funciones de tri
 (advisors 0028/0029). Los triggers siguen funcionando porque Postgres solo exige EXECUTE al crear
 el trigger. Su rollback es `rollback/20261022_revoke_trigger_function_execute_rollback.sql`.
 
-`migrations/20261213120000_api_tokens.sql` **no está aplicado**. Agrega la integración con agentes
-(MCP): la tabla `api_tokens` (solo guarda el hash SHA-256 del token), las RPC de gestión
-`create_api_token`/`list_api_tokens`/`revoke_api_token` (las llama la app con el JWT del usuario) y
-las RPC de lectura `api_*` (`SECURITY DEFINER`, reciben el token en claro, lo resuelven con
-`_api_touch` y acotan las filas al `user_id` dueño). La Edge Function `training-mcp` las consume con
-la anon key —nunca con service_role— y expone el MCP sobre HTTP. Desplegar la función con
-`verify_jwt=false` (ver `config.toml`) porque la autenticación es el token propio, no un JWT de
-Supabase. Su rollback es `rollback/20261213_api_tokens_rollback.sql`. Un token de prueba se genera
-desde el SQL Editor con `select public.create_api_token('mi agente');` autenticado como el usuario.
+`migrations/20261213120000_api_tokens.sql` se aplicó al proyecto `bqqpfldwzkfdvlvfjkbr` el
+2026-12-14, y la Edge Function `training-mcp` se desplegó el mismo día en versión 1 con
+`verify_jwt=false` (ver `config.toml`), porque la autenticación es el token propio y no un JWT de
+Supabase. Agrega la integración con agentes (MCP): la tabla `api_tokens` (solo guarda el hash
+SHA-256 del token), las RPC de gestión `create_api_token`/`list_api_tokens`/`revoke_api_token` (las
+llama la app con el JWT del usuario) y las RPC de lectura `api_*` (`SECURITY DEFINER`, reciben el
+token en claro, lo resuelven con `_api_touch` y acotan las filas al `user_id` dueño). La Edge
+Function consume esas RPC con la anon key —nunca con service_role— y expone el MCP sobre HTTP en
+`https://bqqpfldwzkfdvlvfjkbr.supabase.co/functions/v1/training-mcp` (header
+`Authorization: Bearer <token>`). Los archivos permanecen en `_proposed/`; representan la versión
+aplicada y no deben desplegarse de nuevo por su cuenta. Su rollback es
+`rollback/20261213_api_tokens_rollback.sql`. Un token de prueba se genera desde el SQL Editor con
+`select public.create_api_token('mi agente');` autenticado como el usuario, o desde la app en
+Perfil → Integraciones.
+
+Los advisors de seguridad marcan la tabla `api_tokens` con RLS sin policy y las funciones `api_*` /
+`create_api_token`/`list_api_tokens`/`revoke_api_token` como `SECURITY DEFINER` ejecutables por
+`anon`/`authenticated`: es intencional. `api_tokens` tiene RLS activa y todos los grants revocados,
+así que PostgREST directo no devuelve nada; la autorización la hace el token (lecturas) o
+`auth.uid()` (gestión), igual que el patrón ya existente `get_shared_routine`/`import_shared_routine`.
